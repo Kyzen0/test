@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights - My Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="profile.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="My Hub">
+    <link rel="apple-touch-icon" href="profile.png">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="fade-in">
+    <!-- App Shell Layout -->
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <nav class="sidebar-nav">
+                <!-- Brand -->
+                <div class="sidebar-brand">
+                    <h1 class="logo">
+                        <i class="fas fa-cube" style="margin-right: var(--space-2);"></i>
+                        My Hub
+                    </h1>
+                </div>
+
+                <!-- Main Navigation -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="anime.html" class="nav-link">
+                                <i class="fas fa-play-circle"></i>
+                                Anime Tracker
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="projects.html" class="nav-link">
+                                <i class="fas fa-folder"></i>
+                                Projects
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="bookmarks.html" class="nav-link">
+                                <i class="fas fa-bookmark"></i>
+                                Bookmarks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vault.html" class="nav-link">
+                                <i class="fas fa-shield-alt"></i>
+                                Vault
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="insights.html" class="nav-link active">
+                                <i class="fas fa-chart-line"></i>
+                                Insights
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Theme Toggle Section -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item hidden-desktop">
+                            <a href="#" class="mobile-theme-toggle" id="mobile-theme-toggle-link">
+                                <i class="fas fa-sun mobile-light-icon"></i>
+                                <i class="fas fa-moon mobile-dark-icon" style="display: none;"></i>
+                                <i class="fas fa-leaf mobile-green-icon" style="display: none;"></i>
+                                Theme
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="page-title">Analytics & Insights</div>
+            <div class="header-actions">
+                <!-- Mobile Hamburger Menu -->
+                <button id="hamburger" class="hamburger-btn hidden-desktop" title="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- Refresh Button -->
+                <button id="refresh-insights" class="btn btn-secondary btn-sm" title="Refresh Data">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+                
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-sun light-icon"></i>
+                    <i class="fas fa-moon dark-icon"></i>
+                    <i class="fas fa-leaf green-icon"></i>
+                </button>
+
+                <!-- Account -->
+                <button id="account-icon" class="account-icon" title="Account">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Analytics & Insights</h1>
+                    <p class="page-subtitle">Get a comprehensive overview of your data and activity across My Hub</p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="insights-overview">
+                    <div class="stat-card">
+                        <div class="stat-icon anime">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-anime">0</div>
+                            <div class="stat-label">Total Anime</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon projects">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-projects">0</div>
+                            <div class="stat-label">Total Projects</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon bookmarks">
+                            <i class="fas fa-bookmark"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-bookmarks">0</div>
+                            <div class="stat-label">Total Bookmarks</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon vault">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-vault">0</div>
+                            <div class="stat-label">Vault Items</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Insights -->
+                <div class="insights-grid">
+                    <!-- Anime Insights -->
+                    <div class="card insights-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-play-circle"></i>
+                                Anime Collection
+                            </h3>
+                            <p class="card-subtitle">Your anime watching progress</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="insights-list" id="insights-anime">
+                                <div class="insight-item">
+                                    <span class="insight-label">Currently Watching:</span>
+                                    <span class="insight-value" id="anime-watching">0</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Completed:</span>
+                                    <span class="insight-value" id="anime-completed">0</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Planning to Watch:</span>
+                                    <span class="insight-value" id="anime-planning">0</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Dropped:</span>
+                                    <span class="insight-value" id="anime-dropped">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Insights -->
+                    <div class="card insights-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-folder"></i>
+                                Projects Status
+                            </h3>
+                            <p class="card-subtitle">Your development projects</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="insights-list" id="insights-projects">
+                                <div class="insight-item">
+                                    <span class="insight-label">Active Projects:</span>
+                                    <span class="insight-value" id="projects-active">0</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Upcoming Plans:</span>
+                                    <span class="insight-value" id="projects-upcoming">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bookmarks Insights -->
+                    <div class="card insights-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-bookmark"></i>
+                                Bookmarks Overview
+                            </h3>
+                            <p class="card-subtitle">Your saved resources</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="insights-list" id="insights-bookmarks">
+                                <div class="insight-item">
+                                    <span class="insight-label">Development Tools:</span>
+                                    <span class="insight-value" id="bookmarks-tools">0</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Entertainment:</span>
+                                    <span class="insight-value" id="bookmarks-entertainment">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vault Security -->
+                    <div class="card insights-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Vault Security
+                            </h3>
+                            <p class="card-subtitle">Your protected information</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="insights-list" id="insights-vault">
+                                <div class="insight-item">
+                                    <span class="insight-label">Secure Accounts:</span>
+                                    <span class="insight-value" id="vault-accounts">0</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Private Notes:</span>
+                                    <span class="insight-value" id="vault-notes">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Summary -->
+                <div class="activity-summary">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-bar"></i>
+                                Activity Summary
+                            </h3>
+                            <p class="card-subtitle">Your My Hub usage at a glance</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="activity-grid">
+                                <div class="activity-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>Last Updated: <span id="last-activity">Just now</span></span>
+                                </div>
+                                <div class="activity-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>Data Storage: <span id="storage-info">Local</span></span>
+                                </div>
+                                <div class="activity-item">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span>Sync Status: <span id="sync-status">Offline</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCyCRtER8i8VGLu8cn9UNO-4woFw0WviVU",
+            authDomain: "dashboard-69-eh.firebaseapp.com",
+            projectId: "dashboard-69-eh",
+            storageBucket: "dashboard-69-eh.firebasestorage.app",
+            messagingSenderId: "1066782341633",
+            appId: "1:1066782341633:web:6d130fd22146a6a3439e00",
+            measurementId: "G-JZY33VTC24"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+    <script src="navbar.js" defer></script>
+    <script src="script.js" defer></script>
+    <script>
+        let insightsData = {};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeInsights();
+            
+            // Add refresh button functionality
+            document.getElementById('refresh-insights')?.addEventListener('click', () => {
+                refreshInsights();
+            });
+        });
+
+        function initializeInsights() {
+            loadInsightsData();
+            updateInsightDisplay();
+        }
+
+        function loadInsightsData() {
+            const count = (arr) => Array.isArray(arr) ? arr.length : 0;
+            
+            // Load anime data (check both old and new format)
+            const animeData = JSON.parse(localStorage.getItem('animeData') || '[]');
+            const watchingList = JSON.parse(localStorage.getItem('watchingList') || '[]');
+            const completedList = JSON.parse(localStorage.getItem('completedList') || '[]');
+            
+            // Use new format if available, fallback to old format
+            if (animeData.length > 0) {
+                insightsData.anime = {
+                    watching: animeData.filter(a => a.status === 'watching').length,
+                    completed: animeData.filter(a => a.status === 'completed').length,
+                    planning: animeData.filter(a => a.status === 'planning').length,
+                    dropped: animeData.filter(a => a.status === 'dropped').length,
+                    total: animeData.length
+                };
+            } else {
+                insightsData.anime = {
+                    watching: count(watchingList),
+                    completed: count(completedList),
+                    planning: 0,
+                    dropped: 0,
+                    total: count(watchingList) + count(completedList)
+                };
+            }
+
+            // Load projects data
+            const projectsList = JSON.parse(localStorage.getItem('projectsList') || '[]');
+            const upcomingList = JSON.parse(localStorage.getItem('upcomingList') || '[]');
+            insightsData.projects = {
+                active: count(projectsList),
+                upcoming: count(upcomingList),
+                total: count(projectsList) + count(upcomingList)
+            };
+
+            // Load bookmarks data
+            const bookmarksTools = JSON.parse(localStorage.getItem('bookmarks_tools') || '[]');
+            const bookmarksEntertainment = JSON.parse(localStorage.getItem('bookmarks_entertainment') || '[]');
+            insightsData.bookmarks = {
+                tools: count(bookmarksTools),
+                entertainment: count(bookmarksEntertainment),
+                total: count(bookmarksTools) + count(bookmarksEntertainment)
+            };
+
+            // Load vault data
+            const accountsList = JSON.parse(localStorage.getItem('accountsList') || '[]');
+            const notesList = JSON.parse(localStorage.getItem('notesList') || '[]');
+            insightsData.vault = {
+                accounts: count(accountsList),
+                notes: count(notesList),
+                total: count(accountsList) + count(notesList)
+            };
+
+            // Activity data
+            insightsData.activity = {
+                lastUpdated: new Date().toLocaleDateString(),
+                storageType: 'Local Storage',
+                syncStatus: firebase?.auth?.currentUser ? 'Cloud Sync' : 'Offline'
+            };
+        }
+
+        function updateInsightDisplay() {
+            // Update overview stats
+            document.getElementById('total-anime').textContent = insightsData.anime.total;
+            document.getElementById('total-projects').textContent = insightsData.projects.total;
+            document.getElementById('total-bookmarks').textContent = insightsData.bookmarks.total;
+            document.getElementById('total-vault').textContent = insightsData.vault.total;
+
+            // Update detailed anime stats
+            document.getElementById('anime-watching').textContent = insightsData.anime.watching;
+            document.getElementById('anime-completed').textContent = insightsData.anime.completed;
+            document.getElementById('anime-planning').textContent = insightsData.anime.planning;
+            document.getElementById('anime-dropped').textContent = insightsData.anime.dropped;
+
+            // Update project stats
+            document.getElementById('projects-active').textContent = insightsData.projects.active;
+            document.getElementById('projects-upcoming').textContent = insightsData.projects.upcoming;
+
+            // Update bookmark stats
+            document.getElementById('bookmarks-tools').textContent = insightsData.bookmarks.tools;
+            document.getElementById('bookmarks-entertainment').textContent = insightsData.bookmarks.entertainment;
+
+            // Update vault stats
+            document.getElementById('vault-accounts').textContent = insightsData.vault.accounts;
+            document.getElementById('vault-notes').textContent = insightsData.vault.notes;
+
+            // Update activity info
+            document.getElementById('last-activity').textContent = insightsData.activity.lastUpdated;
+            document.getElementById('storage-info').textContent = insightsData.activity.storageType;
+            document.getElementById('sync-status').textContent = insightsData.activity.syncStatus;
+        }
+
+        function refreshInsights() {
+            const refreshBtn = document.getElementById('refresh-insights');
+            const icon = refreshBtn.querySelector('i');
+            
+            // Add loading animation
+            icon.style.animation = 'spin 1s linear infinite';
+            refreshBtn.disabled = true;
+            
+            // Reload data
+            setTimeout(() => {
+                loadInsightsData();
+                updateInsightDisplay();
+                
+                // Remove loading animation
+                icon.style.animation = '';
+                refreshBtn.disabled = false;
+                
+                // Show success feedback
+                showToast?.('Insights refreshed!', 'success');
+            }, 1000);
+        }
+
+        // Auth state listener to update sync status
+        auth?.onAuthStateChanged(function(user) {
+            if (insightsData.activity) {
+                insightsData.activity.syncStatus = user ? 'Cloud Sync' : 'Offline';
+                document.getElementById('sync-status').textContent = insightsData.activity.syncStatus;
+            }
+        });
+    </script>
+
+    <!-- Custom Confirm Modal -->
+    <div id="customConfirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="confirmModalTitle"></h3>
+            <p id="confirmModalMessage"></p>
+            <div class="modal-buttons">
+                <button id="confirmModalOK" class="modal-btn btn-primary"></button>
+                <button id="confirmModalCancel" class="modal-btn btn-secondary"></button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

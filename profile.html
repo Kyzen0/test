@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - My Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="profile.png" />
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="My Hub">
+    <link rel="apple-touch-icon" href="profile.png">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="fade-in">
+    <!-- App Shell Layout -->
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <nav class="sidebar-nav">
+                <!-- Brand -->
+                <div class="sidebar-brand">
+                    <h1 class="logo">
+                        <i class="fas fa-cube" style="margin-right: var(--space-2);"></i>
+                        My Hub
+                    </h1>
+                </div>
+
+                <!-- Main Navigation -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="anime.html" class="nav-link">
+                                <i class="fas fa-play-circle"></i>
+                                Anime Tracker
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="projects.html" class="nav-link">
+                                <i class="fas fa-folder"></i>
+                                Projects
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="bookmarks.html" class="nav-link">
+                                <i class="fas fa-bookmark"></i>
+                                Bookmarks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vault.html" class="nav-link">
+                                <i class="fas fa-shield-alt"></i>
+                                Vault
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="insights.html" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                Insights
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Theme Toggle Section -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item hidden-desktop">
+                            <a href="#" class="mobile-theme-toggle" id="mobile-theme-toggle-link">
+                                <i class="fas fa-sun mobile-light-icon"></i>
+                                <i class="fas fa-moon mobile-dark-icon" style="display: none;"></i>
+                                <i class="fas fa-leaf mobile-green-icon" style="display: none;"></i>
+                                Theme
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="page-title">Profile</div>
+            <div class="header-actions">
+                <!-- Mobile Hamburger Menu -->
+                <button id="hamburger" class="hamburger-btn hidden-desktop" title="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-sun light-icon"></i>
+                    <i class="fas fa-moon dark-icon"></i>
+                    <i class="fas fa-leaf green-icon"></i>
+                </button>
+
+                <!-- Account -->
+                <button id="account-icon" class="account-icon" title="Account">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">User Profile</h1>
+                    <p class="page-subtitle">Manage your personal information, security, and privacy settings</p>
+                    <div id="profile-auth-warning" class="error-message" style="text-align:center; margin-top: var(--space-4);"></div>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="profile-sections">
+                    <!-- Personal Information -->
+                    <div class="card profile-section">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-user-circle"></i>
+                                Personal Information
+                            </h3>
+                            <p class="card-subtitle">Update your display name and review account details</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="profile-field">
+                                <label for="profile-username-input" class="field-label">Username</label>
+                                <div class="field-input-group">
+                                    <input type="text" id="profile-username-input" class="form-input" placeholder="Your display name" />
+                                    <button id="profile-save-username-btn" class="btn btn-primary btn-sm">Save</button>
+                                </div>
+                                <div id="profile-username-error" class="error-message"></div>
+                            </div>
+
+                            <div class="profile-field">
+                                <label class="field-label">Email Address</label>
+                                <div class="field-display" id="profile-email-display">Not logged in</div>
+                            </div>
+
+                            <div class="profile-field">
+                                <label class="field-label">Email Verification</label>
+                                <div class="field-input-group">
+                                    <div class="field-display" id="profile-email-status" style="flex:1">Unknown</div>
+                                    <button id="profile-resend-verification-btn" class="btn btn-secondary btn-sm">Resend</button>
+                                </div>
+                            </div>
+
+                            <div class="profile-field">
+                                <label class="field-label">Member Since</label>
+                                <div class="field-display" id="profile-created-at">Unknown</div>
+                            </div>
+
+                            <div class="profile-field">
+                                <label class="field-label">Last Login</label>
+                                <div class="field-display" id="profile-last-login">Unknown</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="card profile-section">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Security
+                            </h3>
+                            <p class="card-subtitle">Change your password (re-authentication required)</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="profile-field">
+                                <label for="profile-current-password" class="field-label">Current Password</label>
+                                <input type="password" id="profile-current-password" class="form-input" placeholder="Enter current password" />
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profile-new-password" class="field-label">New Password</label>
+                                <input type="password" id="profile-new-password" class="form-input" placeholder="Enter new password" />
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profile-confirm-new-password" class="field-label">Confirm New Password</label>
+                                <input type="password" id="profile-confirm-new-password" class="form-input" placeholder="Confirm new password" />
+                            </div>
+
+                            <div id="profile-change-password-error" class="error-message"></div>
+                            
+                            <button id="profile-change-password-btn" class="btn btn-primary">
+                                <i class="fas fa-key"></i>
+                                Change Password
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="card profile-section">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-database"></i>
+                                Data Management
+                            </h3>
+                            <p class="card-subtitle">Backup, restore, or clear your data</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="profile-actions">
+                                <button id="profile-export-data-btn" class="btn btn-primary">
+                                    <i class="fas fa-download"></i>
+                                    Export All Data
+                                </button>
+                                <input type="file" id="profile-import-file-input" accept=".json" style="display: none;" />
+                                <button id="profile-import-data-btn" class="btn btn-secondary">
+                                    <i class="fas fa-upload"></i>
+                                    Import Data
+                                </button>
+                            </div>
+                            
+                            <div class="profile-note">
+                                <i class="fas fa-info-circle"></i>
+                                Importing data will overwrite existing lists. Export first to keep current data.
+                            </div>
+                            
+                            <div class="profile-actions danger-zone">
+                                <button id="profile-clear-all-data-btn" class="btn btn-danger">
+                                    <i class="fas fa-trash-alt"></i>
+                                    Clear ALL Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy & Sessions -->
+                    <div class="card profile-section">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-user-shield"></i>
+                                Privacy & Sessions
+                            </h3>
+                            <p class="card-subtitle">Manage your sessions and account</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="profile-actions">
+                                <button id="profile-logout-btn" class="btn btn-secondary">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </button>
+                                <button id="profile-logout-others-btn" class="btn btn-secondary">
+                                    <i class="fas fa-users-slash"></i>
+                                    Logout Other Devices
+                                </button>
+                            </div>
+                            
+                            <div class="profile-actions danger-zone">
+                                <button id="profile-delete-account-btn" class="btn btn-danger">
+                                    <i class="fas fa-user-times"></i>
+                                    Delete Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading profile...</p>
+        </div>
+    </div>
+
+    <div id="customConfirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="confirmModalTitle"></h3>
+            <p id="confirmModalMessage"></p>
+            <div class="modal-buttons">
+                <button id="confirmModalOK" class="modal-btn btn-primary"></button>
+                <button id="confirmModalCancel" class="modal-btn btn-secondary"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCyCRtER8i8VGLu8cn9UNO-4woFw0WviVU",
+            authDomain: "dashboard-69-eh.firebaseapp.com",
+            projectId: "dashboard-69-eh",
+            storageBucket: "dashboard-69-eh.firebasestorage.app",
+            messagingSenderId: "1066782341633",
+            appId: "1:1066782341633:web:6d130fd22146a6a3439e00",
+            measurementId: "G-JZY33VTC24"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+    <script src="navbar.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="profile.js" defer></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+
+    <!-- Hidden auth/account modals are not needed on this page; navbar handles icon clicks globally -->
+
+</body>
+
+</html>

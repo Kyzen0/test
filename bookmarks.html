@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmarks - My Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="profile.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="My Hub">
+    <link rel="apple-touch-icon" href="profile.png">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="fade-in">
+    <!-- App Shell Layout -->
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <nav class="sidebar-nav">
+                <!-- Brand -->
+                <div class="sidebar-brand">
+                    <h1 class="logo">
+                        <i class="fas fa-cube" style="margin-right: var(--space-2);"></i>
+                        My Hub
+                    </h1>
+                </div>
+
+                <!-- Main Navigation -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="anime.html" class="nav-link">
+                                <i class="fas fa-play-circle"></i>
+                                Anime Tracker
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="projects.html" class="nav-link">
+                                <i class="fas fa-folder"></i>
+                                Projects
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="bookmarks.html" class="nav-link active">
+                                <i class="fas fa-bookmark"></i>
+                                Bookmarks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vault.html" class="nav-link">
+                                <i class="fas fa-shield-alt"></i>
+                                Vault
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="insights.html" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                Insights
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Theme Toggle Section -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item hidden-desktop">
+                            <a href="#" class="mobile-theme-toggle" id="mobile-theme-toggle-link">
+                                <i class="fas fa-sun mobile-light-icon"></i>
+                                <i class="fas fa-moon mobile-dark-icon" style="display: none;"></i>
+                                <i class="fas fa-leaf mobile-green-icon" style="display: none;"></i>
+                                Theme
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="page-title">Bookmarks</div>
+            <div class="header-actions">
+                <!-- Mobile Hamburger Menu -->
+                <button id="hamburger" class="hamburger-btn hidden-desktop" title="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- Add Bookmark Button -->
+                <button id="add-bookmark-btn" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i>
+                    Add Bookmark
+                </button>
+                
+                <!-- Search -->
+                <div class="search-container hidden-mobile">
+                    <input type="text" id="bookmark-search" class="search-input" placeholder="Search bookmarks...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-sun light-icon"></i>
+                    <i class="fas fa-moon dark-icon"></i>
+                    <i class="fas fa-leaf green-icon"></i>
+                </button>
+
+                <!-- Account -->
+                <button id="account-icon" class="account-icon" title="Account">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Your Bookmarks</h1>
+                    <p class="page-subtitle">Organize your favorite websites and resources</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">
+                        <i class="fas fa-list"></i>
+                        All <span class="count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-tab" data-category="tools">
+                        <i class="fas fa-tools"></i>
+                        Tools <span class="count" id="count-tools">0</span>
+                    </button>
+                    <button class="filter-tab" data-category="entertainment">
+                        <i class="fas fa-gamepad"></i>
+                        Entertainment <span class="count" id="count-entertainment">0</span>
+                    </button>
+                    <button class="filter-tab" data-category="learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        Learning <span class="count" id="count-learning">0</span>
+                    </button>
+                    <button class="filter-tab" data-category="work">
+                        <i class="fas fa-briefcase"></i>
+                        Work <span class="count" id="count-work">0</span>
+                    </button>
+                    <button class="filter-tab" data-category="social">
+                        <i class="fas fa-users"></i>
+                        Social <span class="count" id="count-social">0</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Search -->
+                <div class="mobile-search hidden-desktop">
+                    <div class="search-container">
+                        <input type="text" id="mobile-bookmark-search" class="search-input" placeholder="Search bookmarks...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Bookmarks Grid -->
+                <div class="bookmarks-grid" id="bookmarks-grid">
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-bookmark"></i>
+                        </div>
+                        <h3>No bookmarks found</h3>
+                        <p>Start organizing your favorite websites by adding your first bookmark!</p>
+                        <button class="btn btn-primary" onclick="openAddModal()">
+                            <i class="fas fa-plus"></i>
+                            Add Your First Bookmark
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-grid" id="loading-grid" style="display: none;">
+                    <div class="bookmark-card-skeleton"></div>
+                    <div class="bookmark-card-skeleton"></div>
+                    <div class="bookmark-card-skeleton"></div>
+                    <div class="bookmark-card-skeleton"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Bookmark Modal -->
+    <div id="bookmark-modal" class="modal-overlay">
+        <div class="modal-content bookmark-modal">
+            <button class="modal-close" id="close-bookmark-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Bookmark</h3>
+                <p>Save your favorite websites and resources</p>
+            </div>
+
+            <form id="bookmark-form">
+                <div class="form-group">
+                    <label class="form-label">Website URL *</label>
+                    <input type="url" id="bookmark-url" class="form-input" placeholder="https://example.com" required>
+                    <button type="button" class="btn btn-secondary btn-sm fetch-btn" id="fetch-info">
+                        <i class="fas fa-globe"></i>
+                        Fetch Info
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" id="bookmark-title" class="form-input" placeholder="Enter bookmark title" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="bookmark-description" class="form-input" rows="3" placeholder="Brief description of the website..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select id="bookmark-category" class="form-input">
+                            <option value="tools">Tools</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="learning">Learning</option>
+                            <option value="work">Work</option>
+                            <option value="social">Social</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Favorite</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="bookmark-favorite">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tags</label>
+                    <input type="text" id="bookmark-tags" class="form-input" placeholder="Add tags separated by commas">
+                    <small class="form-hint">Tags help you organize and find your bookmarks</small>
+                </div>
+
+                <div id="bookmark-error" class="error-message"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeBookmarkModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span id="save-text">Save Bookmark</span>
+                        <div class="spinner" id="save-spinner" style="display: none;"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Bookmark</h3>
+                <p>Are you sure you want to delete this bookmark? This action cannot be undone.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">
+                    <i class="fas fa-trash"></i>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="customConfirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="confirmModalTitle"></h3>
+            <p id="confirmModalMessage"></p>
+            <div class="modal-buttons">
+                <button id="confirmModalOK" class="modal-btn btn-primary"></button>
+                <button id="confirmModalCancel" class="modal-btn btn-secondary"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCyCRtER8i8VGLu8cn9UNO-4woFw0WviVU",
+            authDomain: "dashboard-69-eh.firebaseapp.com",
+            projectId: "dashboard-69-eh",
+            storageBucket: "dashboard-69-eh.firebasestorage.app",
+            messagingSenderId: "1066782341633",
+            appId: "1:1066782341633:web:6d130fd22146a6a3439e00",
+            measurementId: "G-JZY33VTC24"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+
+    <!-- App Scripts -->
+    <script src="navbar.js" defer></script>
+    <script src="script.js" defer></script>
+    
+    <!-- Bookmarks Script -->
+    <script>
+        let currentFilter = 'all';
+        let bookmarksList = [];
+        let editingId = null;
+        let deleteId = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBookmarksManager();
+        });
+
+        function initializeBookmarksManager() {
+            // Event listeners with null guards
+            const addBtn = document.getElementById('add-bookmark-btn');
+            const bookmarkForm = document.getElementById('bookmark-form');
+            const searchInput = document.getElementById('bookmark-search');
+            const mobileSearchInput = document.getElementById('mobile-bookmark-search');
+            const fetchBtn = document.getElementById('fetch-info');
+            
+            if (addBtn) addBtn.addEventListener('click', openAddModal);
+            if (bookmarkForm) bookmarkForm.addEventListener('submit', handleSubmit);
+            if (searchInput) searchInput.addEventListener('input', debounce(handleSearch, 300));
+            if (mobileSearchInput) mobileSearchInput.addEventListener('input', debounce(handleSearch, 300));
+            if (fetchBtn) fetchBtn.addEventListener('click', fetchWebsiteInfo);
+            
+            // Filter tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    // Get the category from the clicked tab or its parent tab
+                    const targetTab = e.target.closest('.filter-tab');
+                    const category = targetTab ? targetTab.dataset.category : null;
+                    if (category) {
+                        setActiveFilter(category);
+                    }
+                });
+            });
+
+            // Auth state listener
+            auth.onAuthStateChanged(function(user) {
+                if (user && user.emailVerified) {
+                    loadBookmarksFromFirestore();
+                } else {
+                    loadBookmarksFromStorage();
+                }
+            });
+        }
+
+        function openAddModal() {
+            editingId = null;
+            document.getElementById('modal-title').textContent = 'Add New Bookmark';
+            document.getElementById('bookmark-form').reset();
+            document.getElementById('bookmark-modal').classList.add('active');
+        }
+
+        function openEditModal(id) {
+            const bookmark = bookmarksList.find(b => b.id === id);
+            if (!bookmark) return;
+
+            editingId = id;
+            document.getElementById('modal-title').textContent = 'Edit Bookmark';
+            document.getElementById('bookmark-url').value = bookmark.url;
+            document.getElementById('bookmark-title').value = bookmark.title;
+            document.getElementById('bookmark-description').value = bookmark.description || '';
+            document.getElementById('bookmark-category').value = bookmark.category || 'tools';
+            document.getElementById('bookmark-favorite').checked = bookmark.favorite || false;
+            document.getElementById('bookmark-tags').value = bookmark.tags ? bookmark.tags.join(', ') : '';
+            
+            document.getElementById('bookmark-modal').classList.add('active');
+        }
+
+        function closeBookmarkModal() {
+            document.getElementById('bookmark-modal').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('bookmark-form').reset();
+                editingId = null;
+            }, 250);
+        }
+
+        async function fetchWebsiteInfo() {
+            const urlInput = document.getElementById('bookmark-url');
+            const titleInput = document.getElementById('bookmark-title');
+            const descriptionInput = document.getElementById('bookmark-description');
+            const fetchBtn = document.getElementById('fetch-info');
+            
+            if (!urlInput || !titleInput || !descriptionInput || !fetchBtn) {
+                console.error('Required elements not found for fetching website info');
+                return;
+            }
+            
+            const url = urlInput.value.trim();
+            if (!url) {
+                showToast('Please enter a URL first', 'error');
+                return;
+            }
+
+            fetchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fetching...';
+            fetchBtn.disabled = true;
+
+            try {
+                // Validate URL format
+                const urlObj = new URL(url);
+                const hostname = urlObj.hostname.replace('www.', '');
+                const domain = hostname.split('.').slice(-2).join('.');
+                
+                // Smart title generation
+                if (!titleInput.value.trim()) {
+                    // Try to create a nice title from the domain
+                    const brandName = domain.split('.')[0];
+                    titleInput.value = brandName.charAt(0).toUpperCase() + brandName.slice(1);
+                }
+                
+                // Smart description generation
+                if (!descriptionInput.value.trim()) {
+                    const category = document.getElementById('bookmark-category').value;
+                    const categoryDescriptions = {
+                        'tools': `Useful tool: ${hostname}`,
+                        'entertainment': `Entertainment site: ${hostname}`,
+                        'learning': `Learning resource: ${hostname}`,
+                        'work': `Work-related site: ${hostname}`,
+                        'social': `Social platform: ${hostname}`,
+                        'other': `Website: ${hostname}`
+                    };
+                    descriptionInput.value = categoryDescriptions[category] || `Website: ${hostname}`;
+                }
+                
+                showToast('Basic info generated successfully!', 'success');
+            } catch (error) {
+                console.error('Error processing URL:', error);
+                showToast('Invalid URL format. Please enter a valid URL.', 'error');
+            } finally {
+                fetchBtn.innerHTML = '<i class="fas fa-globe"></i> Fetch Info';
+                fetchBtn.disabled = false;
+            }
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const saveText = document.getElementById('save-text');
+            const saveSpinner = document.getElementById('save-spinner');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            if (saveText) saveText.style.display = 'none';
+            if (saveSpinner) saveSpinner.style.display = 'inline-block';
+
+            try {
+                const bookmarkData = {
+                    url: document.getElementById('bookmark-url').value.trim(),
+                    title: document.getElementById('bookmark-title').value.trim(),
+                    description: document.getElementById('bookmark-description').value.trim(),
+                    category: document.getElementById('bookmark-category').value,
+                    favorite: document.getElementById('bookmark-favorite').checked,
+                    tags: document.getElementById('bookmark-tags').value.split(',').map(tag => tag.trim()).filter(tag => tag),
+                    updatedAt: new Date().toISOString()
+                };
+
+                if (!bookmarkData.url || !bookmarkData.title) {
+                    throw new Error('URL and title are required');
+                }
+
+                // Get favicon URL
+                const urlObj = new URL(bookmarkData.url);
+                bookmarkData.favicon = `https://www.google.com/s2/favicons?domain=${urlObj.hostname}&sz=32`;
+
+                if (editingId) {
+                    await updateBookmark(editingId, bookmarkData);
+                } else {
+                    bookmarkData.id = Date.now().toString();
+                    bookmarkData.createdAt = bookmarkData.updatedAt;
+                    await addBookmark(bookmarkData);
+                }
+
+                closeBookmarkModal();
+                showToast('Bookmark saved successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error saving bookmark:', error);
+                document.getElementById('bookmark-error').textContent = error.message;
+                document.getElementById('bookmark-error').classList.add('active');
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                if (saveText) saveText.style.display = 'inline';
+                if (saveSpinner) saveSpinner.style.display = 'none';
+            }
+        }
+
+        async function addBookmark(bookmarkData) {
+            bookmarksList.push(bookmarkData);
+            await saveBookmarksData();
+            renderBookmarksGrid();
+            updateCounts();
+        }
+
+        async function updateBookmark(id, bookmarkData) {
+            const index = bookmarksList.findIndex(b => b.id === id);
+            if (index !== -1) {
+                bookmarksList[index] = { ...bookmarksList[index], ...bookmarkData };
+                await saveBookmarksData();
+                renderBookmarksGrid();
+                updateCounts();
+            }
+        }
+
+        async function deleteBookmark(id) {
+            bookmarksList = bookmarksList.filter(b => b.id !== id);
+            await saveBookmarksData();
+            renderBookmarksGrid();
+            updateCounts();
+            showToast('Bookmark deleted successfully!', 'success');
+        }
+
+        function openDeleteModal(id) {
+            deleteId = id;
+            document.getElementById('delete-modal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').classList.remove('active');
+            deleteId = null;
+        }
+
+        function confirmDelete() {
+            if (deleteId) {
+                deleteBookmark(deleteId);
+                closeDeleteModal();
+            }
+        }
+
+        async function saveBookmarksData() {
+            const user = auth.currentUser;
+            if (user && user.emailVerified) {
+                // Save to Firestore
+                const userRef = db.collection('users').doc(user.uid);
+                await userRef.update({
+                    bookmarks: bookmarksList,
+                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            } else {
+                // Save to localStorage
+                localStorage.setItem('bookmarksData', JSON.stringify(bookmarksList));
+            }
+        }
+
+        async function loadBookmarksFromFirestore() {
+            try {
+                const user = auth.currentUser;
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                
+                if (userDoc.exists) {
+                    const data = userDoc.data();
+                    bookmarksList = data.bookmarks || [];
+                } else {
+                    bookmarksList = [];
+                }
+                
+                renderBookmarksGrid();
+                updateCounts();
+            } catch (error) {
+                console.error('Error loading bookmarks from Firestore:', error);
+                loadBookmarksFromStorage();
+            }
+        }
+
+        function loadBookmarksFromStorage() {
+            try {
+                const stored = localStorage.getItem('bookmarksData');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    // Ensure data is an array and normalize structure
+                    bookmarksList = Array.isArray(parsed) ? parsed.map(normalizeBookmark) : [];
+                } else {
+                    bookmarksList = [];
+                }
+            } catch (error) {
+                console.error('Error loading bookmarks from storage:', error);
+                bookmarksList = [];
+                showToast('Error loading saved bookmarks', 'error');
+            }
+            renderBookmarksGrid();
+            updateCounts();
+        }
+
+        // Normalize bookmark data structure
+        function normalizeBookmark(bookmark) {
+            return {
+                id: bookmark.id || Date.now().toString(),
+                url: bookmark.url || '',
+                title: bookmark.title || 'Untitled',
+                description: bookmark.description || '',
+                category: bookmark.category || 'other',
+                favorite: Boolean(bookmark.favorite),
+                tags: Array.isArray(bookmark.tags) ? bookmark.tags : [],
+                favicon: bookmark.favicon || `https://www.google.com/s2/favicons?domain=${new URL(bookmark.url || 'https://example.com').hostname}&sz=32`,
+                createdAt: bookmark.createdAt || new Date().toISOString(),
+                updatedAt: bookmark.updatedAt || new Date().toISOString()
+            };
+        }
+
+        function renderBookmarksGrid() {
+            const grid = document.getElementById('bookmarks-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            let filteredBookmarks = bookmarksList;
+            
+            // Apply filter
+            if (currentFilter !== 'all') {
+                filteredBookmarks = bookmarksList.filter(bookmark => bookmark.category === currentFilter);
+            }
+
+            // Apply search
+            const searchTerm = document.getElementById('bookmark-search').value.toLowerCase() ||
+                              document.getElementById('mobile-bookmark-search').value.toLowerCase();
+            if (searchTerm) {
+                filteredBookmarks = filteredBookmarks.filter(bookmark => 
+                    bookmark.title.toLowerCase().includes(searchTerm) ||
+                    bookmark.url.toLowerCase().includes(searchTerm) ||
+                    (bookmark.description && bookmark.description.toLowerCase().includes(searchTerm)) ||
+                    (bookmark.tags && bookmark.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+                );
+            }
+
+            if (filteredBookmarks.length === 0) {
+                emptyState.style.display = 'block';
+                grid.innerHTML = '';
+                return;
+            } else {
+                emptyState.style.display = 'none';
+            }
+
+            // Sort by favorites first, then by date
+            filteredBookmarks.sort((a, b) => {
+                if (a.favorite && !b.favorite) return -1;
+                if (!a.favorite && b.favorite) return 1;
+                return new Date(b.createdAt) - new Date(a.createdAt);
+            });
+
+            // Render bookmark cards
+            grid.innerHTML = filteredBookmarks.map(bookmark => createBookmarkCard(bookmark)).join('');
+        }
+
+        function createBookmarkCard(bookmark) {
+            const categoryIcon = getCategoryIcon(bookmark.category);
+            const categoryColor = getCategoryColor(bookmark.category);
+            
+            return `
+                <div class="bookmark-card card fade-in" data-id="${bookmark.id}">
+                    <div class="card-header">
+                        <div class="bookmark-favicon">
+                            <img src="${bookmark.favicon}" alt="Favicon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="default-favicon" style="display: none; background-color: ${categoryColor}">
+                                <i class="${categoryIcon}"></i>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            ${bookmark.favorite ? '<i class="fas fa-star favorite-star" title="Favorite"></i>' : ''}
+                            <a href="${bookmark.url}" target="_blank" class="btn-icon" title="Visit">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <button class="btn-icon" onclick="openEditModal('${bookmark.id}')" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon" onclick="openDeleteModal('${bookmark.id}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="bookmark-title">${bookmark.title}</h3>
+                        <div class="bookmark-url">${new URL(bookmark.url).hostname}</div>
+                        ${bookmark.description ? `<p class="bookmark-description">${bookmark.description}</p>` : ''}
+                        
+                        <div class="bookmark-meta">
+                            <span class="category-badge ${bookmark.category}" style="background-color: ${categoryColor}">
+                                <i class="${categoryIcon}"></i>
+                                ${bookmark.category.charAt(0).toUpperCase() + bookmark.category.slice(1)}
+                            </span>
+                        </div>
+
+                        ${bookmark.tags && bookmark.tags.length > 0 ? `
+                            <div class="bookmark-tags">
+                                ${bookmark.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="bookmark-footer">
+                            <span class="date-added">Added ${new Date(bookmark.createdAt).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                tools: 'fas fa-tools',
+                entertainment: 'fas fa-gamepad',
+                learning: 'fas fa-graduation-cap',
+                work: 'fas fa-briefcase',
+                social: 'fas fa-users',
+                other: 'fas fa-globe'
+            };
+            return icons[category] || 'fas fa-globe';
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                tools: '#10b981',
+                entertainment: '#f59e0b',
+                learning: '#6366f1',
+                work: '#ef4444',
+                social: '#8b5cf6',
+                other: '#6b7280'
+            };
+            return colors[category] || '#6b7280';
+        }
+
+        function setActiveFilter(category) {
+            currentFilter = category;
+            
+            // Update tab appearance
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+            
+            renderBookmarksGrid();
+        }
+
+        function updateCounts() {
+            const counts = {
+                all: bookmarksList.length,
+                tools: bookmarksList.filter(b => b.category === 'tools').length,
+                entertainment: bookmarksList.filter(b => b.category === 'entertainment').length,
+                learning: bookmarksList.filter(b => b.category === 'learning').length,
+                work: bookmarksList.filter(b => b.category === 'work').length,
+                social: bookmarksList.filter(b => b.category === 'social').length
+            };
+
+            Object.keys(counts).forEach(category => {
+                const countElement = document.getElementById(`count-${category}`);
+                if (countElement) {
+                    countElement.textContent = counts[category];
+                }
+            });
+        }
+
+        function handleSearch() {
+            renderBookmarksGrid();
+        }
+
+        // Debounce function to limit search frequency
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function showToast(message, type = 'info') {
+            // Simple toast notification
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            
+            // Style the toast
+            Object.assign(toast.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '12px 20px',
+                backgroundColor: type === 'success' ? '#10b981' : '#ef4444',
+                color: 'white',
+                borderRadius: '8px',
+                zIndex: '2000',
+                opacity: '0',
+                transform: 'translateY(-20px)',
+                transition: 'all 0.3s ease'
+            });
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateY(0)';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-20px)';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                if (e.target.id === 'bookmark-modal') {
+                    closeBookmarkModal();
+                } else if (e.target.id === 'delete-modal') {
+                    closeDeleteModal();
+                }
+            }
+        });
+    </script>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+
+</html>

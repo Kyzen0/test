@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault - My Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="profile.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="My Hub">
+    <link rel="apple-touch-icon" href="profile.png">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="fade-in">
+    <!-- App Shell Layout -->
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <nav class="sidebar-nav">
+                <!-- Brand -->
+                <div class="sidebar-brand">
+                    <h1 class="logo">
+                        <i class="fas fa-cube" style="margin-right: var(--space-2);"></i>
+                        My Hub
+                    </h1>
+                </div>
+
+                <!-- Main Navigation -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="fas fa-home"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="anime.html" class="nav-link">
+                                <i class="fas fa-play-circle"></i>
+                                Anime Tracker
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="projects.html" class="nav-link">
+                                <i class="fas fa-folder"></i>
+                                Projects
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="bookmarks.html" class="nav-link">
+                                <i class="fas fa-bookmark"></i>
+                                Bookmarks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vault.html" class="nav-link active">
+                                <i class="fas fa-shield-alt"></i>
+                                Vault
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="insights.html" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                Insights
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Theme Toggle Section -->
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item hidden-desktop">
+                            <a href="#" class="mobile-theme-toggle" id="mobile-theme-toggle-link">
+                                <i class="fas fa-sun mobile-light-icon"></i>
+                                <i class="fas fa-moon mobile-dark-icon" style="display: none;"></i>
+                                <i class="fas fa-leaf mobile-green-icon" style="display: none;"></i>
+                                Theme
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="page-title">Secure Vault</div>
+            <div class="header-actions">
+                <!-- Mobile Hamburger Menu -->
+                <button id="hamburger" class="hamburger-btn hidden-desktop" title="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-sun light-icon"></i>
+                    <i class="fas fa-moon dark-icon"></i>
+                    <i class="fas fa-leaf green-icon"></i>
+                </button>
+
+                <!-- Account -->
+                <button id="account-icon" class="account-icon" title="Account">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+
+    <!-- Password Protection Modal -->
+    <div id="password-modal" class="modal-overlay">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" id="close-vault-password-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-header">
+                <div class="vault-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Enter Vault Password</h3>
+                <p>Please enter your password to access your secure vault</p>
+            </div>
+
+            <form id="vault-auth-form" autocomplete="off" data-lpignore="true" data-1p-ignore="true"
+                data-bwignore="true" onsubmit="return false;">
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="vault-password-input" class="form-input" placeholder="Enter vault password" required
+                            name="vault-passcode" autocomplete="off" spellcheck="false" autocapitalize="off"
+                            autocorrect="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true">
+                        <button type="button" class="password-toggle" id="vault-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="password-error" class="error-message"></div>
+                <button id="vault-unlock-btn" class="btn btn-primary btn-lg" type="button">
+                    <i class="fas fa-unlock"></i>
+                    Unlock Vault
+                </button>
+            </form>
+            <!-- Forgot Password Section -->
+            <div id="forgot-password-section-vault" class="auth-footer" style="margin-top: 1rem;">
+                <a href="#" id="forgot-vault-password-link">Forgot Vault Password?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Set New Password Modal (initially hidden) -->
+    <div id="set-new-password-modal" class="modal-overlay">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" id="close-set-new-password-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-header">
+                <div class="vault-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Set New Vault Password</h3>
+                <p>Create a password to secure your vault. Previous data will be cleared if any exists.</p>
+            </div>
+
+            <form id="vault-setpass-form" autocomplete="off" data-lpignore="true" data-1p-ignore="true"
+                data-bwignore="true" onsubmit="return false;">
+                <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <div class="password-input">
+                        <input type="password" id="new-password-input" class="form-input" placeholder="Enter new password (min 4 chars)" minlength="4"
+                            required name="vault-new-passcode" autocomplete="off" spellcheck="false" autocapitalize="off"
+                            autocorrect="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true">
+                        <button type="button" class="password-toggle" id="new-password-toggle-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirm-new-password-input" class="form-input" placeholder="Confirm new password"
+                            minlength="4" required name="vault-confirm-passcode" autocomplete="off" spellcheck="false"
+                            autocapitalize="off" autocorrect="off" data-lpignore="true" data-1p-ignore="true"
+                            data-bwignore="true">
+                        <button type="button" class="password-toggle" id="new-password-toggle-2">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="new-password-error-message" class="error-message"></div>
+                <div class="modal-actions">
+                    <button id="cancel-set-password-btn" class="btn btn-secondary">Cancel</button>
+                    <button id="set-password-btn" class="btn btn-primary">
+                        <i class="fas fa-lock"></i>
+                        Set Password
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Secure Vault</h1>
+                    <p class="page-subtitle">Your password-protected space for sensitive accounts and notes</p>
+                </div>
+
+                <!-- Main Vault Content (initially hidden by CSS) -->
+                <div id="vault-content" style="display: none;">
+                    <div class="vault-grid">
+                        <div class="card vault-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-user-circle"></i>
+                                    Accounts
+                                </h3>
+                                <p class="card-subtitle">Store your sensitive account information</p>
+                            </div>
+                            <div class="card-content">
+                                <ol id="accounts-list" class="vault-list"></ol>
+                            </div>
+                            <div class="card-footer">
+                                <div class="input-group">
+                                    <input type="text" id="accounts-input" class="form-input" placeholder="Add new account...">
+                                    <button onclick="addItem('accounts')" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-plus"></i>
+                                        Add
+                                    </button>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="view-more btn btn-secondary btn-sm" onclick="toggleView('accounts')">
+                                        <i class="fas fa-eye"></i>
+                                        View More
+                                    </button>
+                                    <button onclick="clearList('accounts')" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                        Clear All
+                                    </button>
+                                </div>
+                                <div class="last-updated"></div>
+                            </div>
+                        </div>
+
+                        <div class="card vault-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-sticky-note"></i>
+                                    Notes
+                                </h3>
+                                <p class="card-subtitle">Keep your private notes secure</p>
+                            </div>
+                            <div class="card-content">
+                                <ol id="notes-list" class="vault-list"></ol>
+                            </div>
+                            <div class="card-footer">
+                                <div class="input-group">
+                                    <input type="text" id="notes-input" class="form-input" placeholder="Add new note...">
+                                    <button onclick="addItem('notes')" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-plus"></i>
+                                        Add
+                                    </button>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="view-more btn btn-secondary btn-sm" onclick="toggleView('notes')">
+                                        <i class="fas fa-eye"></i>
+                                        View More
+                                    </button>
+                                    <button onclick="clearList('notes')" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                        Clear All
+                                    </button>
+                                </div>
+                                <div class="last-updated"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading your vault...</p>
+        </div>
+    </div>
+
+    <!-- Global Custom Confirmation Modal -->
+    <div id="customConfirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="window.closeConfirmModal?.()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h3 id="confirmModalTitle"></h3>
+                <p id="confirmModalMessage"></p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmModalOK" class="btn btn-primary"></button>
+                <button id="confirmModalCancel" class="btn btn-secondary"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCyCRtER8i8VGLu8cn9UNO-4woFw0WviVU",
+            authDomain: "dashboard-69-eh.firebaseapp.com",
+            projectId: "dashboard-69-eh",
+            storageBucket: "dashboard-69-eh.firebasestorage.app",
+            messagingSenderId: "1066782341633",
+            appId: "1:1066782341633:web:6d130fd22146a6a3439e00",
+            measurementId: "G-JZY33VTC24"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+    <script src="navbar.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="vault.js" defer></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>

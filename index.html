@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hub - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="profile.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="My Hub">
+    <link rel="apple-touch-icon" href="profile.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="fade-in">
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <nav class="sidebar-nav">
+                <div class="sidebar-brand">
+                    <h1 class="logo">
+                        <i class="fas fa-cube" style="margin-right: var(--space-2);"></i>
+                        My Hub
+                    </h1>
+                </div>
+
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link active">
+                                <i class="fas fa-home"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="anime.html" class="nav-link">
+                                <i class="fas fa-play-circle"></i>
+                                Anime Tracker
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="projects.html" class="nav-link">
+                                <i class="fas fa-folder"></i>
+                                Projects
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="bookmarks.html" class="nav-link">
+                                <i class="fas fa-bookmark"></i>
+                                Bookmarks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vault.html" class="nav-link">
+                                <i class="fas fa-shield-alt"></i>
+                                Vault
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="insights.html" class="nav-link">
+                                <i class="fas fa-chart-line"></i>
+                                Insights
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <ul class="nav-links">
+                        <li class="nav-item hidden-desktop">
+                            <a href="#" class="mobile-theme-toggle" id="mobile-theme-toggle-link">
+                                <i class="fas fa-sun mobile-light-icon"></i>
+                                <i class="fas fa-moon mobile-dark-icon" style="display: none;"></i>
+                                <i class="fas fa-leaf mobile-green-icon" style="display: none;"></i>
+                                Theme
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <header class="app-header">
+            <div class="page-title">Dashboard</div>
+            <div class="header-actions">
+                <button id="hamburger" class="hamburger-btn hidden-desktop" title="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="btn-secondary btn-sm hidden-mobile" title="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                
+                <button id="theme-toggle" class="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-sun light-icon"></i>
+                    <i class="fas fa-moon dark-icon"></i>
+                    <i class="fas fa-leaf green-icon"></i>
+                </button>
+
+                <button id="account-icon" class="account-icon" title="Account">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Welcome back!</h1>
+                    <p class="page-subtitle" id="welcome-message">Your personal organization hub</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stats-grid">
+                        <div class="stat-card card">
+                            <div class="card-content">
+                                <div class="stat-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="anime-count">0</div>
+                                    <div class="stat-label">Anime Watching</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card card">
+                            <div class="card-content">
+                                <div class="stat-icon">
+                                    <i class="fas fa-folder"></i>
+                                </div>
+                            <div class="stat-info">
+                                    <div class="stat-value" id="projects-count">0</div>
+                                    <div class="stat-label">Active Projects</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card card">
+                            <div class="card-content">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bookmark"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="bookmarks-count">0</div>
+                                    <div class="stat-label">Bookmarks</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card card">
+                            <div class="card-content">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="vault-count">0</div>
+                                    <div class="stat-label">Vault Items</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card card">
+                            <div class="feature-image">
+                                <img src="anime-bg.avif" alt="Anime Tracker" loading="lazy">
+                                <div class="feature-overlay">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Anime Tracker</h3>
+                                <p class="card-subtitle">Track your watching, completed, and planned anime with ease</p>
+                                <a href="anime.html" class="btn btn-primary">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Explore
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="feature-card card">
+                            <div class="feature-image">
+                                <img src="projects-bg.avif" alt="Projects" loading="lazy">
+                                <div class="feature-overlay">
+                                    <i class="fas fa-folder"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Projects Vault</h3>
+                                <p class="card-subtitle">Organize your ideas and track ongoing projects</p>
+                                <a href="projects.html" class="btn btn-primary">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Explore
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="feature-card card">
+                            <div class="feature-image">
+                                <img src="profile.png" alt="Bookmarks" loading="lazy">
+                                <div class="feature-overlay">
+                                    <i class="fas fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Bookmarks</h3>
+                                <p class="card-subtitle">Save and organize your important links and resources</p>
+                                <a href="bookmarks.html" class="btn btn-primary">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Explore
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="feature-card card">
+                            <div class="feature-image">
+                                <div class="vault-gradient">
+                                    <div class="vault-pattern"></div>
+                                </div>
+                                <div class="feature-overlay">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Secure Vault</h3>
+                                <p class="card-subtitle">Password-protected storage for sensitive information</p>
+                                <a href="vault.html" class="btn btn-primary">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Explore
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions card">
+                        <div class="card-header">
+                            <h3 class="card-title">Quick Actions</h3>
+                            <p class="card-subtitle">Jump into your most used features</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="action-buttons">
+                                <button class="action-btn btn btn-secondary" onclick="location.href='anime.html'">
+                                    <i class="fas fa-plus"></i>
+                                    Add Anime
+                                </button>
+                                <button class="action-btn btn btn-secondary" onclick="location.href='projects.html'">
+                                    <i class="fas fa-plus"></i>
+                                    New Project
+                                </button>
+                                <button class="action-btn btn btn-secondary" onclick="location.href='bookmarks.html'">
+                                    <i class="fas fa-plus"></i>
+                                    Save Bookmark
+                                </button>
+                                <button class="action-btn btn btn-secondary" onclick="location.href='profile.html'">
+                                    <i class="fas fa-download"></i>
+                                    Export Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading your data...</p>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content auth-modal">
+            <button class="modal-close close-modal-btn" id="close-auth-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button id="auth-tab-login" class="auth-tab active">Sign In</button>
+                <button id="auth-tab-signup" class="auth-tab">Sign Up</button>
+            </div>
+
+            <div id="login-form" class="auth-form">
+                <div class="auth-header">
+                    <h3>Welcome back</h3>
+                    <p>Sign in to sync your data across devices</p>
+                </div>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="login-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="login-error-message" class="error-message"></div>
+                    <button type="submit" id="login-btn" class="btn btn-primary btn-lg">
+                        Sign In
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                    <a href="#" id="forgot-password">Forgot password?</a>
+                </div>
+            </div>
+
+            <div id="signup-form" class="auth-form" style="display: none;">
+                <div class="auth-header">
+                    <h3>Create account</h3>
+                    <p>Join My Hub to sync your data</p>
+                </div>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Name (Optional)</label>
+                        <input type="text" id="signup-name" class="form-input" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="signup-email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signup-password" class="form-input" placeholder="Create a password" required>
+                            <button type="button" class="password-toggle" id="signup-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signup-confirm-password" class="form-input" placeholder="Confirm your password" required>
+                            <button type="button" class="password-toggle" id="signup-password-toggle-2">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="signup-error-message" class="error-message"></div>
+                    <button type="submit" id="signup-btn" class="btn btn-primary btn-lg">
+                        Create Account
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="customConfirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="confirmModalTitle"></h3>
+            <p id="confirmModalMessage"></p>
+            <div class="modal-buttons">
+                <button id="confirmModalOK" class="modal-btn btn-primary"></button>
+                <button id="confirmModalCancel" class="modal-btn btn-secondary"></button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.6.0/firebase-auth.js";
+        import { getFirestore, collection, doc, getDocs } from "https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore.js";
+        
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCyCRtER8i8VGLu8cn9UNO-4woFw0WviVU",
+            authDomain: "dashboard-69-eh.firebaseapp.com",
+            projectId: "dashboard-69-eh",
+            storageBucket: "dashboard-69-eh.firebasestorage.app",
+            messagingSenderId: "1066782341633",
+            appId: "1:1066782341633:web:6d130fd22146a6a3439e00",
+            measurementId: "G-JZY33VTC24"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update stats when auth state changes
+            onAuthStateChanged(auth, async function(user) {
+                if (user && user.emailVerified) {
+                    await updateDashboardStats(user);
+                    updateWelcomeMessage(user);
+                } else {
+                    resetDashboardStats();
+                }
+            });
+
+            function updateWelcomeMessage(user) {
+                const welcomeMsg = document.getElementById('welcome-message');
+                const displayName = user.displayName || user.email.split('@')[0];
+                welcomeMsg.textContent = `Welcome back, ${displayName}!`;
+            }
+
+            async function updateDashboardStats(user) {
+                try {
+                    const userId = user.uid;
+                    const userRef = doc(db, 'users', userId);
+                    
+                    // Count anime
+                    const animeSnapshot = await getDocs(collection(userRef, 'anime'));
+                    document.getElementById('anime-count').textContent = animeSnapshot.size;
+                    
+                    // Count projects
+                    const projectsSnapshot = await getDocs(collection(userRef, 'projects'));
+                    document.getElementById('projects-count').textContent = projectsSnapshot.size;
+                    
+                    // Count bookmarks
+                    const bookmarksSnapshot = await getDocs(collection(userRef, 'bookmarks'));
+                    document.getElementById('bookmarks-count').textContent = bookmarksSnapshot.size;
+                    
+                    // Count vault items
+                    const vaultData = localStorage.getItem('vaultData');
+                    const vaultCount = vaultData ? JSON.parse(vaultData).length : 0;
+                    document.getElementById('vault-count').textContent = vaultCount;
+                    
+                } catch (error) {
+                    console.error('Error updating dashboard stats:', error);
+                }
+            }
+
+            function resetDashboardStats() {
+                document.getElementById('anime-count').textContent = '0';
+                document.getElementById('projects-count').textContent = '0';
+                document.getElementById('bookmarks-count').textContent = '0';
+                document.getElementById('vault-count').textContent = '0';
+                document.getElementById('welcome-message').textContent = 'Your personal organization hub';
+            }
+        });
+    </script>
+    <script src="navbar.js" defer></script>
+    <script src="script.js" defer></script>
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+
+</html>
